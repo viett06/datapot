@@ -1,0 +1,15 @@
+.git
+.env*
+.idea/
+.vscode/
+.claude/
+.venv/
+venv/
+.pytest_cache/
+**/__pycache__/
+**/*.py[cod]
+docs/
+frontend/
+tests/
+*.pdf
+demo_video/

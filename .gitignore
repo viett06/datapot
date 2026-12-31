@@ -1,0 +1,32 @@
+# Local environment values; only the placeholder example is shared.
+.env
+.env.*
+!.env.example
+
+# Local secrets, logs and generated data.
+*.key
+*.pem
+*.log
+*.sqlite3
+*.dump
+
+# Python environments and generated files.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Frontend dependencies and build output.
+node_modules/
+dist/
+
+# Editor, local AI tooling and operating-system files.
+.idea/
+.vscode/
+.claude/
+.DS_Store
+
+# Kept on this machine only: the proposal and everything used to make the demo video.
+/proposal_test_datapot.pdf
+/demo_video/

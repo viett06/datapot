@@ -1,0 +1,32 @@
+server {
+    listen 80;
+    server_name _;
+    root /usr/share/nginx/html;
+    # Hai file bài nộp, mỗi file tối đa 10 MB.
+    client_max_body_size 25m;
+
+    # Link học viên là chìa khóa vào bài: không gửi địa chỉ trang sang web khác.
+    add_header Referrer-Policy "no-referrer" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "DENY" always;
+
+    location /assets/ {
+        try_files $uri =404;
+        expires 1y;
+    }
+
+    location / {
+        # Trình duyệt hỏi lại server mỗi lần để build mới có hiệu lực ngay.
+        expires -1;
+        try_files $uri /index.html;
+    }
+
+    location /gateway/ {
+        resolver 127.0.0.11 valid=10s ipv6=off;
+        set $api_upstream http://api:8000;
+        rewrite ^/gateway/(.*)$ ${API_V1_PREFIX}/$1 break;
+        proxy_pass $api_upstream;
+        # AI có thể viết lại một lần khi bản đầu còn lỗi.
+        proxy_read_timeout 200s;
+    }
+}
